@@ -46,8 +46,50 @@ class ClassificationTests(unittest.TestCase):
             Classification(None, "regles_concurrentes", True),
         )
 
+    def test_negated_event_requires_review(self):
+        for subject in (
+            "Aucune nouvelle commande reçue",
+            "Il n’y a pas de proposition de prix",
+            "Pas de nouvelle question",
+        ):
+            with self.subTest(subject=subject):
+                self.assertEqual(
+                    classify_message({"subject": subject}),
+                    Classification(None, "contexte_incertain", True),
+                )
+
+    def test_old_or_quoted_order_requires_review(self):
+        for body in (
+            "Rappel : commande reçue hier.",
+            "Commande reçue hier.",
+            "Ancienne notification : « Nouvelle commande »",
+            "> Nouvelle commande",
+            "Le 12 juin, un acheteur a écrit :\nNouvelle commande",
+        ):
+            with self.subTest(body=body):
+                self.assertEqual(
+                    classify_message({"body": body}),
+                    Classification(None, "contexte_incertain", True),
+                )
+
+    def test_import_export_order_messages_never_report_confirmed_sale(self):
+        for subject in ("Importations de commandes", "Export des commandes"):
+            with self.subTest(subject=subject):
+                self.assertEqual(
+                    classify_message({"subject": subject}),
+                    Classification("NOTIFICATION_TECHNIQUE", "operation_technique", False),
+                )
+        self.assertEqual(
+            classify_message({"subject": "Export de la nouvelle commande"}),
+            Classification(None, "regles_concurrentes", True),
+        )
+        self.assertEqual(
+            classify_message({"subject": "Export terminé", "body": "> Nouvelle commande"}),
+            Classification(None, "contexte_incertain", True),
+        )
+
     def test_invalid_message_structure(self):
-        for message in ([], {"subject": None}, {"body": "  "}, {}):
+        for message in ([], {"subject": None}, {"body": 17}, {"subject": "Valide", "body": []}, {"body": "  "}, {}):
             with self.subTest(message=message), self.assertRaises(ValueError):
                 classify_message(message)
 

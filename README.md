@@ -38,7 +38,9 @@ PYTHONPATH=src python -m naturabuy_ai_manager classify --input message.json
 Les règles recherchent des expressions dans les deux champs. Si plusieurs
 catégories correspondent, `category` vaut `null`, `rule` vaut
 `regles_concurrentes` et `needs_review` vaut `true`. Si aucune règle ne
-correspond, le résultat est `AUTRE`. Une classification produite retourne
+correspond, le résultat est `AUTRE`. Quand une expression reconnue apparaît
+dans un passage marqué comme négatif, ancien ou cité, le résultat demande une
+vérification humaine avec la règle `contexte_incertain`. Une classification produite retourne
 `0`. Un fichier invalide, illisible ou de structure incorrecte retourne
 `2` avec un message d'erreur sur la sortie d'erreur.
 
