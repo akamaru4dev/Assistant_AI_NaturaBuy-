@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Secrets et authentification
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credential*
+*oauth*
+*OAuth*
+*token*
+*secret*
+.netrc
+
+# Données locales et fichiers personnels
+data/
+private/
+exports/
+logs/
+*.log
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.jsonl
