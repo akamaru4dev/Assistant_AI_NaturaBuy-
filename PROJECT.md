@@ -17,3 +17,15 @@ Objectifs et périmètre à définir.
 - Le premier commit est bloqué par l'identité Git manquante. GitHub CLI est
   indisponible, donc l'état de son authentification reste indéterminé.
   Le dépôt GitHub privé `naturabuy-ai-manager` reste à créer après validation.
+
+### Mission 002 — Classification locale
+
+- Publication de la mission 001 confirmée sur GitHub. `main` et
+  `origin/main` pointent sur `f7b00b576f424ba638001942d46201c95b50a786`.
+- Ouverture de `feature/email-classification` pour classifier des messages
+  synthétiques en local.
+- Classificateur local et commande `classify --input` ajoutés. Les règles
+  concurrentes déclenchent une vérification humaine. Les exemples sont
+  synthétiques.
+- `PYTHONPATH=src python -m unittest discover -s tests -v` exécuté sur Termux.
+  Les 14 tests ont réussi en 0,275 s, dont les 5 tests de la mission 001.

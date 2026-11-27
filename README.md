@@ -18,6 +18,34 @@ Le diagnostic affiche le système, l'architecture, la version de Python et la
 présence de Git dans le `PATH`. Les codes de sortie sont `0` pour un succès, `1`
 pour un prérequis manquant et `2` pour une erreur d'utilisation de la CLI.
 
+## Classification locale
+
+Crée un fichier JSON UTF-8 contenant au moins un champ texte exploitable,
+`subject` (sujet) ou `body` (corps). Tu peux fournir les deux. Exemple synthétique.
+
+```json
+{"subject": "Nouvelle commande", "body": "Notification de démonstration."}
+```
+
+```sh
+PYTHONPATH=src python -m naturabuy_ai_manager classify --input message.json
+```
+
+```json
+{"category": "VENTE", "rule": "nouvelle_commande", "needs_review": false}
+```
+
+Les règles recherchent des expressions dans les deux champs. Si plusieurs
+catégories correspondent, `category` vaut `null`, `rule` vaut
+`regles_concurrentes` et `needs_review` vaut `true`. Si aucune règle ne
+correspond, le résultat est `AUTRE`. Une classification produite retourne
+`0`. Un fichier invalide, illisible ou de structure incorrecte retourne
+`2` avec un message d'erreur sur la sortie d'erreur.
+
+Les règles s'appuient sur des exemples synthétiques. La formulation réelle,
+les négations et les messages cités peuvent entraîner des erreurs. Le module
+Python expose `classify_message` dans `naturabuy_ai_manager.classification`.
+
 ## Tests
 
 ```sh
